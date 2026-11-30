@@ -1,0 +1,3 @@
+This folder is a bulk implementation of EPA Level III ecoregions in Geoconnex. It templates the gpkg published as a GitHub release asset here: https://github.com/internetofwater/ref_ecoregions/releases/download/v0.0.2/us_eco_l3.gpkg
+
+The upstream ETL already dissolves the source to one MultiPolygon row per `geoconnex_pid` in EPSG:4326, so each row is templated directly into one JSON-LD feature. Geometry is snapped to 7 decimals with `shapely.set_precision` (plain WKT rounding makes region 84 invalid). The other JSON-LD properties are templated from the EPA / CEC Level I-III code and name columns.
